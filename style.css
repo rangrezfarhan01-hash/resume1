@@ -1,0 +1,524 @@
+
+:root {
+    --navy: #071B2B;
+    --indigo: #6061B6;
+    --lavender: #C9B5E0;
+    --cream: #FCF9EC;
+
+  
+    --primary: var(--navy);
+    --primary-mid: var(--indigo);
+    --accent: var(--indigo);
+    --accent-light: #EDE6F5;
+    
+    --bg: var(--cream);
+    --surface: #FFFFFF;
+    --text: #1a1a2e;
+    
+    --text-muted: #5a5a7a;
+
+    --border: var(--lavender);
+    --footer-bg: var(--navy);
+
+    --shadow-sm: 0 1px 4px rgba(0, 16, 91, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 16, 91, 0.10);
+    --shadow-lg: 0 8px 32px rgba(0, 16, 91, 0.13);
+    --radius: 10px;
+    --transition: 0.22s ease;
+}
+
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--navy);
+}
+
+h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+h2 {
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+}
+
+h3 {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+p {
+    color: var(--text);
+    margin-bottom: 0;
+}
+
+b,
+strong {
+    font-weight: 600;
+    color: var(--navy);
+}
+
+
+header {
+    background-color: var(--navy);
+    color: #ffffff;
+    text-align: center;
+    padding: 48px 24px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 32px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+header h1 {
+    color: #ffffff;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+header p {
+    color: var(--lavender);
+    font-size: 1.05rem;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+}
+
+
+nav {
+    background-color: var(--navy);
+    text-align: center;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0, 16, 91, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.80);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    padding: 16px 28px;
+    text-transform: uppercase;
+    position: relative;
+    transition: color var(--transition), background-color var(--transition);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: var(--lavender);
+    border-radius: 2px 2px 0 0;
+    transition: width var(--transition);
+}
+
+nav a:hover {
+    color: #ffffff;
+    background-color: rgba(201, 181, 224, 0.12);
+}
+
+nav a:hover::after {
+    width: 60%;
+}
+
+
+nav a.active {
+    color: #ffffff;
+}
+
+nav a.active::after {
+    width: 60%;
+}
+
+
+main,
+.container,
+.home {
+    width: min(90%, 860px);
+    margin: 40px auto;
+    background-color: var(--surface);
+    padding: 40px 44px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    flex: 1;
+}
+
+
+.home {
+    text-align: center;
+}
+
+.home h2 {
+    font-size: 1.85rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.home h3 {
+    font-size: 1.15rem;
+    color: var(--indigo);
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.home p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 0 auto 28px;
+    line-height: 1.75;
+}
+
+
+h2 {
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 36px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--lavender);
+    font-size: 1.25rem;
+    letter-spacing: 0.2px;
+}
+
+h2:first-child,
+.home h2 {
+    margin-top: 0;
+    border-bottom: none;
+}
+
+h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 1.1em;
+    background: var(--indigo);
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.home h2::before {
+    display: none;
+}
+
+
+.container p {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--lavender);
+    color: var(--text);
+    font-size: 0.98rem;
+}
+
+.container p:last-of-type {
+    border-bottom: none;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+thead {
+    background-color: var(--navy);
+}
+
+th,
+td {
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+th {
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border: none;
+}
+
+td {
+    color: var(--text);
+    border: none;
+    border-bottom: 1px solid var(--lavender);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr {
+    transition: background-color var(--transition);
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--cream);
+}
+
+tbody tr:hover {
+    background-color: var(--accent-light);
+}
+
+
+.biodata th {
+    width: 32%;
+    background-color: var(--navy);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.biodata td {
+    color: var(--text);
+}
+
+.biodata tbody tr:nth-child(even) th {
+    background-color: var(--indigo);
+}
+
+
+ul {
+    padding-left: 0;
+    list-style: none;
+    margin-bottom: 8px;
+}
+
+li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--lavender);
+    color: var(--text);
+    font-size: 0.97rem;
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+li::before {
+    content: '▸';
+    color: var(--indigo);
+    font-size: 0.85rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+
+button {
+    background-color: var(--navy);
+    color: #ffffff;
+    border: 2px solid var(--navy);
+    padding: 13px 34px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    box-shadow: 0 4px 14px rgba(0, 16, 91, 0.30);
+    transition: transform var(--transition), box-shadow var(--transition),
+        background-color var(--transition), border-color var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0);
+    transition: background var(--transition);
+}
+
+button:hover {
+    background-color: var(--indigo);
+    border-color: var(--indigo);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 22px rgba(96, 97, 182, 0.38);
+}
+
+button:hover::before {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 16, 91, 0.25);
+}
+
+
+.container p+br+p,
+.declaration-block p {
+    color: var(--text-muted);
+}
+
+
+footer {
+    background-color: var(--navy);
+    color: var(--lavender);
+    text-align: center;
+    padding: 20px 24px;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+    margin-top: auto;
+}
+
+footer p {
+    color: var(--lavender);
+}
+
+
+@media (max-width: 768px) {
+    header {
+        padding: 36px 16px 32px;
+    }
+
+    nav a {
+        padding: 14px 16px;
+        font-size: 0.88rem;
+        letter-spacing: 0;
+    }
+
+    .container,
+    .home {
+        padding: 28px 20px;
+        margin: 20px auto;
+    }
+
+    table {
+        font-size: 0.88rem;
+    }
+
+    th,
+    td {
+        padding: 10px 12px;
+    }
+
+    .biodata th {
+        width: 36%;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        padding: 12px 14px;
+        font-size: 0.84rem;
+    }
+
+    .container,
+    .home {
+        padding: 22px 14px;
+        margin: 14px auto;
+        width: 95%;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+    }
+
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    td {
+        position: relative;
+        padding-left: 50%;
+        border-bottom: 1px solid var(--lavender);
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 12px;
+        font-weight: 600;
+        color: var(--navy);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        width: 42%;
+        white-space: nowrap;
+    }
+
+   
+    .biodata table,
+    .biodata thead,
+    .biodata tbody,
+    .biodata th,
+    .biodata td,
+    .biodata tr {
+        display: table;
+        display: revert;
+    }
+
+    .biodata {
+        width: 100%;
+    }
+}
